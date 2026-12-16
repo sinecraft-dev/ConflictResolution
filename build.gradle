@@ -1,0 +1,21 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.150' apply false
+    id 'net.fabricmc.fabric-loom' version '1.19.7' apply false
+}
+
+allprojects {
+    def mc = providers.gradleProperty('minecraft').get()
+    def legacy = mc == '26.1.2'
+    def renderVariant = (mc == '26.4') ? 'modern-render' : 'legacy-render'
+    def screenVariant = legacy ? 'legacy-screen' : 'modern-screen'
+    def commonDir = new File(rootProject.projectDir, 'common')
+    ext.mcFabricApiVersion = providers.gradleProperty("mc.${mc}.fabric_api").get()
+    ext.mcNeoForgeVersion = providers.gradleProperty("mc.${mc}.neoforge").get()
+    ext.mcNeoFormVersion = providers.gradleProperty("mc.${mc}.neoform").get()
+    ext.commonSourceDirs = [
+            new File(commonDir, 'src/main/java'),
+            new File(commonDir, "src/version/${renderVariant}/java"),
+            new File(commonDir, 'src/version/entry/java'),
+            new File(commonDir, "src/version/${screenVariant}/java")
+    ]
+}

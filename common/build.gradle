@@ -1,0 +1,48 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+}
+
+base {
+    archivesName = "ConflictResolution-common-${minecraft}"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(java_version.toInteger())
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'Sponge'
+        url = 'https://repo.spongepowered.org/repository/maven-public/'
+    }
+}
+
+neoForge {
+    neoFormVersion = mcNeoFormVersion
+    addModdingDependenciesTo sourceSets.test
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = commonSourceDirs
+        }
+    }
+}
+
+dependencies {
+    compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
+    compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
+    annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
+
+    testImplementation group: 'org.junit.jupiter', name: 'junit-jupiter', version: '5.11.4'
+    testRuntimeOnly group: 'org.junit.platform', name: 'junit-platform-launcher', version: '1.11.4'
+}
+
+test {
+    useJUnitPlatform()
+}

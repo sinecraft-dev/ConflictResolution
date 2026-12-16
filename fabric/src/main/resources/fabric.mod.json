@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "conflictresolution",
+  "version": "${version}",
+  "name": "Conflict Resolution",
+  "environment": "client",
+  "authors": ["sinecraft-dev"],
+  "license": "MIT",
+  "description": "Adds a dedicated Conflict Resolution page to the key binds screen so conflicting key bindings can be reviewed and rebound in one place.",
+  "accessWidener": "conflictresolution.accesswidener",
+  "mixins": [
+    {
+      "config": "conflictresolution.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${fabric_loader}",
+    "java": ">=${java_version}",
+    "minecraft": "${minecraft}",
+    "fabric-api": "*"
+  }
+}

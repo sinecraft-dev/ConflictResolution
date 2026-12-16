@@ -1,0 +1,8 @@
+{
+  "conflictresolution.button": "Conflicts...",
+  "conflictresolution.title": "Conflict Resolution",
+  "conflictresolution.description": "Select a binding to rebind it, or use Reset to restore its default. Press Esc while rebinding to unbind.",
+  "conflictresolution.group": "Conflicting key: %s (%s bindings)",
+  "conflictresolution.empty": "No conflicting key bindings",
+  "conflictresolution.emptyHint": "All bound keys are conflict-free."
+}
