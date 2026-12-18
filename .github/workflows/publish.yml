@@ -42,17 +42,19 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.4'
 
       - name: Build
-        run: ./gradlew build -Pminecraft=${{ matrix.minecraft }} --console=plain
+        run: gradle :fabric-${{ matrix.minecraft }}:build :neoforge-${{ matrix.minecraft }}:build --console=plain
 
       - name: Upload jars
         uses: actions/upload-artifact@v4
         with:
           name: jars-${{ matrix.minecraft }}
           path: |
-            fabric/build/libs/*.jar
-            neoforge/build/libs/*.jar
+            platforms/fabric/${{ matrix.minecraft }}/build/libs/*.jar
+            platforms/neoforge/${{ matrix.minecraft }}/build/libs/*.jar
           if-no-files-found: error
 
   publish:

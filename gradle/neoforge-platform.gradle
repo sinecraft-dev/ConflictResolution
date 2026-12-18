@@ -1,0 +1,83 @@
+apply plugin: 'java-library'
+apply plugin: 'net.neoforged.moddev'
+
+def mcVersion = project.name.substring('neoforge-'.length())
+def legacy = mcVersion == '26.1.2'
+def renderVariant = (mcVersion == '26.4') ? 'modern-render' : 'legacy-render'
+def screenVariant = legacy ? 'legacy-screen' : 'modern-screen'
+def commonDir = rootProject.file('common')
+def commonSourceDirs = [
+	new File(commonDir, 'src/main/java'),
+	new File(commonDir, "src/version/${renderVariant}/java"),
+	new File(commonDir, 'src/version/entry/java'),
+	new File(commonDir, "src/version/${screenVariant}/java")
+]
+def mcNeoForgeVersion = providers.gradleProperty("mc.${mcVersion}.neoforge").get()
+def javaVersion = providers.gradleProperty('java_version').get().toInteger()
+def modId = providers.gradleProperty('modid').get()
+def loaderSourceDir = rootProject.file('platforms/neoforge/26.4/src/main/java')
+def loaderResourceDir = rootProject.file('platforms/neoforge/26.4/src/main/resources')
+
+base {
+	archivesName = "ConflictResolution-neoforge-${mcVersion}"
+}
+
+java {
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(javaVersion)
+	}
+}
+
+repositories {
+	mavenCentral()
+	maven {
+		name = 'Sponge'
+		url = 'https://repo.spongepowered.org/repository/maven-public/'
+	}
+}
+
+neoForge {
+	version = mcNeoForgeVersion
+	accessTransformers = [new File(loaderResourceDir, 'META-INF/accesstransformer.cfg')]
+	mods {
+		register(modId) {
+			sourceSet sourceSets.main
+		}
+	}
+	runs {
+		client {
+			client()
+		}
+		server {
+			server()
+			programArgument '--nogui'
+		}
+	}
+}
+
+dependencies {
+	compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
+	compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
+	annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
+}
+
+sourceSets {
+	main {
+		java {
+			srcDirs = [loaderSourceDir] + commonSourceDirs
+		}
+		resources {
+			srcDirs = [loaderResourceDir, project(':common').file('src/main/resources')]
+		}
+	}
+}
+
+processResources {
+	filesMatching('META-INF/neoforge.mods.toml') {
+		expand(
+			version: project.property('mod_version'),
+			minecraft: mcVersion,
+			neoforge: mcNeoForgeVersion
+		)
+	}
+}

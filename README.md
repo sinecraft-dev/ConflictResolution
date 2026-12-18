@@ -24,24 +24,23 @@ Requirements: Java 25, Fabric Loader 0.20.1+ with Fabric API (`26.x`), or NeoFor
 
 ## Building
 
-Build the default target (Minecraft 26.4):
+Build every supported Minecraft version and loader:
 
 ```bash
-./gradlew build
+gradle build
 ```
 
-Build a specific Minecraft version:
+Build one platform project:
 
 ```bash
-./gradlew build -Pminecraft=26.3
-./gradlew build -Pminecraft=26.2
-./gradlew build -Pminecraft=26.1.2
+gradle :fabric-26.4:build
+gradle :neoforge-26.4:build
 ```
 
 Outputs:
 
-- `fabric/build/libs/ConflictResolution-fabric-<minecraft>.jar`
-- `neoforge/build/libs/ConflictResolution-neoforge-<minecraft>.jar`
+- `platforms/fabric/<minecraft>/build/libs/ConflictResolution-fabric-<minecraft>.jar`
+- `platforms/neoforge/<minecraft>/build/libs/ConflictResolution-neoforge-<minecraft>.jar`
 
 Per-version dependency versions (Fabric API, NeoForge, NeoForm) live in `gradle.properties`.
 
@@ -61,5 +60,6 @@ The workflow requires the repository secret `MODRINTH_TOKEN`.
   - `legacy-render` (26.1.2–26.3) / `modern-render` (26.4) – `GuiGraphicsExtractor` entry rendering
   - `entry` – `KeyBindsList.Entry` helper
   - `legacy-screen` (26.1.2) / `modern-screen` (26.2+) – opening screens
-- `fabric/` – Fabric metadata, platform helper, access widener
-- `neoforge/` – NeoForge metadata, platform helper, access transformer
+- `platforms/fabric/<minecraft>/` – Fabric metadata, platform helper, access widener
+- `platforms/neoforge/<minecraft>/` – NeoForge metadata, platform helper, access transformer
+- `gradle/fabric-platform.gradle` and `gradle/neoforge-platform.gradle` – shared build logic per loader

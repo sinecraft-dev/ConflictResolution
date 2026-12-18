@@ -1,6 +1,9 @@
 .gradle/
 build/
 run/
+platforms/*/build/
+platforms/*/.gradle/
+platforms/*/run/
 .vscode/
 *.iml
 .idea/
